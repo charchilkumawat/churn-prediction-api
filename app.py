@@ -4,7 +4,7 @@ import joblib
 
 app = Flask(__name__)
 
-# Load model (ensure file same folder me ho)
+
 model = joblib.load("best_churn_model.pkl")
 
 @app.route("/")
@@ -15,10 +15,10 @@ def home():
 def predict():
     data = request.get_json()
 
-    # JSON ko DataFrame me convert karo
+    
     df = pd.DataFrame([data])
 
-    # Prediction karo
+   
     prediction = model.predict(df)
 
     return jsonify({
